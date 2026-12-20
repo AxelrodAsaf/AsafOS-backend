@@ -109,7 +109,7 @@ export const createApp = () => {
   app.get("/api/goodreads", async (req, res) => {
     try {
       const limit = helpers.parsePositiveInt(req.query.limit, 25);
-      const data = await fetchGoodreadsData(env.GOODREADS_USER_ID, limit);
+      const data = await fetchGoodreadsData(env.GOODREADS_USER_ID, limit, req.query.shelf);
       res.json(data);
     } catch (error) {
       respondWithError(res, error, "Unknown Goodreads error.");
