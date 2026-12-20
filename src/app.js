@@ -1,10 +1,12 @@
 import cors from "cors";
 import express from "express";
+import { fetchDiscogsCollection } from "./discogs.js";
 import { fetchGoodreadsData } from "./goodreads.js";
 import { fetchN12News } from "./news.js";
 import {
   allowedOrigins,
   configResponse,
+  discogsConfig,
   env,
   helpers,
   spotifyConfig,
@@ -113,6 +115,15 @@ export const createApp = () => {
       res.json(data);
     } catch (error) {
       respondWithError(res, error, "Unknown Goodreads error.");
+    }
+  });
+
+  app.get("/api/discogs/collection", async (req, res) => {
+    try {
+      const limit = helpers.parsePositiveInt(req.query.limit, 100);
+      res.json(await fetchDiscogsCollection(discogsConfig, env.DISCOGS_USERNAME, limit));
+    } catch (error) {
+      respondWithError(res, error, "Unknown Discogs error.");
     }
   });
 

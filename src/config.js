@@ -36,6 +36,14 @@ export const spotifyConfig = {
   refreshToken: process.env.SPOTIFY_REFRESH_TOKEN
 };
 
+export const discogsConfig = {
+  personalToken: process.env.DISCOGS_TOKEN?.trim(),
+  consumerKey: process.env.DISCOGS_CONSUMER_KEY,
+  consumerSecret: process.env.DISCOGS_CONSUMER_SECRET,
+  accessToken: process.env.DISCOGS_ACCESS_TOKEN,
+  accessSecret: process.env.DISCOGS_ACCESS_SECRET
+};
+
 export const stravaConfig = {
   clientId: process.env.STRAVA_CLIENT_ID,
   clientSecret: process.env.STRAVA_CLIENT_SECRET,
